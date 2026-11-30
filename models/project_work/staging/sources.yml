@@ -9,3 +9,7 @@ sources:
         description: |
           NYC 311 service requests for Dept of Transportation.
           One row per service request.
+      - name: source_licenses_all
+        description: |
+          NYC business license data.
+          One row per issued license. 

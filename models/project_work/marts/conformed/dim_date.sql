@@ -29,7 +29,7 @@ all_dates AS (
 
     -- All the dates in the column filing_date in this data source – 
     -- TODO: replace filing_date with a date type column from YOUR second staging
-    SELECT DISTINCT CAST(SELECT license_creation_date AS DATE) AS full_date
+    SELECT DISTINCT CAST(license_creation_date AS DATE) AS full_date
     FROM stg_second
     WHERE license_creation_date IS NOT NULL
 

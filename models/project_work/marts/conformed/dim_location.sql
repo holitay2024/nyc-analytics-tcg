@@ -19,17 +19,17 @@ all_locations AS (
     UNION DISTINCT
 
     SELECT DISTINCT
-        address_borough,
-        address_zip
+        address_borough as borough,
+        address_zip as zip
     FROM stg_second
-    WHERE borough IS NOT NULL
-       OR zip IS NOT NULL
+    WHERE address_borough IS NOT NULL
+       OR address_zip IS NOT NULL
 ),
 location_dimension AS (
 
     SELECT
         {{ dbt_utils.generate_surrogate_key([
-            'borough', 'zip'
+            'Borough', 'zip'
         ]) }} AS location_key,
         borough,
         zip

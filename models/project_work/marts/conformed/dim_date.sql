@@ -3,12 +3,12 @@
 -- Build initial CTEs for Jinja syntax to make refs to staging models easier
 -- TODO: Replace ref with your staging model name 
 WITH stg_311 AS (
-    SELECT * FROM {{ ref('YOUR-STAGING-DOT-311-SRs-MODEL-NAME-HERE') }}
+    SELECT * FROM {{ ref('stg_nyc_311_dot') }}
 ),
 
 -- TODO: Replace ref with your staging model name 
 stg_second AS (
-    SELECT * FROM {{ ref('YOUR-STAGING-SECOND-MODEL-NAME-HERE') }}
+    SELECT * FROM {{ ref('stg_nyc_licenses') }}
 ),
 -- Then union dates from the staging data together, collecting all poss dates
 all_dates AS (

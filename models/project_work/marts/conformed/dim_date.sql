@@ -29,18 +29,18 @@ all_dates AS (
 
     -- All the dates in the column filing_date in this data source – 
     -- TODO: replace filing_date with a date type column from YOUR second staging
-    SELECT DISTINCT CAST(filing_date AS DATE) AS full_date
+    SELECT DISTINCT CAST(SELECT license_creation_date AS DATE) AS full_date
     FROM stg_second
-    WHERE filing_date IS NOT NULL
+    WHERE license_creation_date IS NOT NULL
 
     UNION DISTINCT
 
     -- All the distinct dates in another column in data source called 
     -- current_status_date
     -- TODO: replace current_status_date with any appropriate col OR delete chunk
-    SELECT DISTINCT CAST(current_status_date AS DATE) AS full_date
+    SELECT DISTINCT CAST(expiration_date AS DATE) AS full_date
     FROM stg_second
-    WHERE current_status_date IS NOT NULL
+    WHERE expiration_date IS NOT NULL
 
     -- TODO: Add other similar chunks if more date fields... with UNION DISTINCT
    ),

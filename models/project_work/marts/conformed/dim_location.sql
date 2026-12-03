@@ -31,7 +31,6 @@ location_dimension AS (
         {{ dbt_utils.generate_surrogate_key([
             'Borough', 'zip'
         ]) }} AS location_key,
-
         borough,
         zip
 

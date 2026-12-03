@@ -20,10 +20,10 @@ all_locations AS (
 
     SELECT DISTINCT
         address_borough as borough,
-        address_zip as zip
+        zip
     FROM stg_second
     WHERE address_borough IS NOT NULL
-       OR address_zip IS NOT NULL
+       OR zip IS NOT NULL
 ),
 location_dimension AS (
 

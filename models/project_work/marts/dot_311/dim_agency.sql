@@ -1,5 +1,5 @@
--- request channel dimension for DOT 311 service requests.
--- Grain: one row per distinct (location_type, facility_type, address_type) combination.
+-- agency dimension for DOT 311 service requests.
+-- Grain: one row per distinct (status, agency, agency name) combination.
 
 WITH stg_311 AS (
     SELECT * FROM {{ ref('stg_nyc_311_dot') }}

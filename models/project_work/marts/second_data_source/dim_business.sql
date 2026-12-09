@@ -1,7 +1,7 @@
 -- business dimension for DOT 311 service requests.
 -- Grain: one row per distinct (status, agency, agency name) combination.
 
-WITH stg_311 AS (
+WITH stg_licenses AS (
     SELECT * FROM {{ ref('stg_nyc_licenses') }}
 ),
 distinct_business AS (
@@ -11,8 +11,8 @@ distinct_business AS (
         dba_trade_name,
         business_category,
         detail
-    FROM stg_311
-    WHERE agency_name IS NOT NULL
+    FROM stg_licenses
+    WHERE business_name IS NOT NULL
     
 
 ),
@@ -20,27 +20,29 @@ distinct_business AS (
 enriched AS (
 
     SELECT
-        status, 
-        agency,
-        agency_name
+        business_name, 
+        dba_trade_name,
+        business_category,
+        detail
 
-    FROM distinct_agency 
+    FROM distinct_business 
 
 ),
 
-dim_agency AS (
+dim_business AS (
 
     SELECT
         {{ dbt_utils.generate_surrogate_key([
-            'status', 'agency', 'agency_name'
+            'business_name', 'dba_trade_name', 'business_category', 'detail'
         ]) }} AS dim_key,
 
-        status, 
-        agency,
-        agency_name
+        business_name, 
+        dba_trade_name,
+        business_category,
+        detail
 
 
     FROM enriched
 
 )
-SELECT * FROM dim_agency
+SELECT * FROM dim_business

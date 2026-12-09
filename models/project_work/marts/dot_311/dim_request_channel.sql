@@ -29,7 +29,7 @@ enriched AS (
 
 ),
 
-distinct_request_channel AS (
+dim_request_channel AS (
 
     SELECT
         {{ dbt_utils.generate_surrogate_key([

@@ -4,15 +4,14 @@
 WITH stg_311 AS (
     SELECT * FROM {{ ref('stg_nyc_311_dot') }}
 ),
-distinct_request_channel AS (
+distinct_agency AS (
 
     SELECT DISTINCT
         status, 
         agency,
-        agency_name,
-        open_data_channel_type
+        agency_name
     FROM stg_311
-    WHERE open_data_channel_type IS NOT NULL
+    WHERE agency_name IS NOT NULL
     
 
 ),
@@ -22,27 +21,25 @@ enriched AS (
     SELECT
         status, 
         agency,
-        agency_name,
-        open_data_channel_type
+        agency_name
 
-    FROM distinct_request_channel 
+    FROM distinct_agency 
 
 ),
 
-dim_request_channel AS (
+dim_agency AS (
 
     SELECT
         {{ dbt_utils.generate_surrogate_key([
-            'status', 'agency', 'agency_name', 'open_data_channel_type'
-        ]) }} AS request_channel_key,
+            'status', 'agency', 'agency_name'
+        ]) }} AS dim_key,
 
         status, 
         agency,
-        agency_name,
-        open_data_channel_type
+        agency_name
 
 
     FROM enriched
 
 )
-SELECT * FROM dim_request_channel
+SELECT * FROM dim_agency

@@ -7,7 +7,7 @@ WITH stg_licenses AS (
 distinct_license_type AS (
 
     SELECT DISTINCT
-        license_nbr,
+        
         license_status, 
         license_type
 
@@ -20,7 +20,7 @@ distinct_license_type AS (
 enriched AS (
 
     SELECT
-        license_nbr
+        
         license_status, 
         license_type
 
@@ -32,9 +32,8 @@ dim_license_type AS (
 
     SELECT
         {{ dbt_utils.generate_surrogate_key([
-            'license_status', 'license_type',  'license_nbr'
+            'license_status', 'license_type'
         ]) }} AS dim_key,
-        license_nbr,
         license_status, 
         license_type
 

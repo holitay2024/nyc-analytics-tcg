@@ -11,7 +11,7 @@ WITH source AS (
 
 ),
 
-final AS (
+fact_311 AS (
 
     SELECT
         -- Primary key: one key for each service request

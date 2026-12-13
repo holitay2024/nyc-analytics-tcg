@@ -7,7 +7,6 @@ WITH stg_licenses AS (
 distinct_business AS (
 
     SELECT DISTINCT
-        business_unique_id,
         business_name, 
         dba_trade_name,
         business_category,
@@ -21,7 +20,6 @@ distinct_business AS (
 enriched AS (
 
     SELECT
-        business_unique_id,
         business_name, 
         dba_trade_name,
         business_category,
@@ -35,9 +33,9 @@ dim_business AS (
 
     SELECT
         {{ dbt_utils.generate_surrogate_key([
-            'business_name', 'dba_trade_name', 'business_category', 'detail', 'business_unique_id'
+            'business_name', 'dba_trade_name', 'business_category', 'detail'
         ]) }} AS dim_business_key,
-        business_unique_id,
+    
         business_name, 
         dba_trade_name,
         business_category,

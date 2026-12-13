@@ -38,9 +38,9 @@ all_dates AS (
     -- All the distinct dates in another column in data source called 
     -- current_status_date
     -- TODO: replace current_status_date with any appropriate col OR delete chunk
-    SELECT DISTINCT CAST(lic_expir_dd AS DATE) AS full_date
+    SELECT DISTINCT CAST(expiration_date AS DATE) AS full_date
     FROM stg_second
-    WHERE lic_expir_dd IS NOT NULL
+    WHERE expiration_date IS NOT NULL
 
     -- TODO: Add other similar chunks if more date fields... with UNION DISTINCT
    ),

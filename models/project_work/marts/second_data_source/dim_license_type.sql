@@ -33,7 +33,7 @@ dim_license_type AS (
     SELECT
         {{ dbt_utils.generate_surrogate_key([
             'license_status', 'license_type'
-        ]) }} AS dim_key,
+        ]) }} AS dim_license_key,
         license_status, 
         license_type
 

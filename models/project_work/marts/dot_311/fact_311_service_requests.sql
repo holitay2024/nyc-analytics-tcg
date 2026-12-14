@@ -16,11 +16,11 @@ fact_311 AS (
     SELECT
         -- Primary key: one key for each service request
         {{ dbt_utils.generate_surrogate_key([
-            'src.unique_key'
+            'src.request_id'
         ]) }} AS service_request_key,
 
         -- Original 311 request identifier
-        src.unique_key,
+        src.request_id,
 
         -- Date dimension: created date
         COALESCE(created_date.date_key, '-1') AS date_created_key,

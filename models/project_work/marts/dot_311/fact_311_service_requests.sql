@@ -43,8 +43,7 @@ fact_311 AS (
         src.bridge_highway_name,
         src.bridge_highway_direction,
         src.road_ramp,
-        src.bridge_highway_segment,
-        src.is_overdue
+        src.bridge_highway_segment
 
     FROM source src
 

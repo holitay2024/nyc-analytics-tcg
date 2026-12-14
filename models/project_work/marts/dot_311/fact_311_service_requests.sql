@@ -67,7 +67,7 @@ fact_311 AS (
         ON src.agency_name = rc.agency_name
 
     LEFT JOIN {{ ref('dim_location_context') }} lc
-        ON src.location_context = lc.location_context
+        ON src.location_type = lc.location_type
 
 )
 

@@ -16,12 +16,12 @@ fact_licenses AS (
     SELECT
         -- Primary key: one key for each business/license combination
         {{ dbt_utils.generate_surrogate_key([
-            'src.request_id',
+            'src.business_unique_id',
             'src.license_nbr'
         ]) }} AS business_license_key,
 
         -- Business/license identifiers
-        src.request_id,
+        src.business_unique_id,
         src.license_nbr,
 
         -- Date dimension foreign keys

@@ -35,7 +35,6 @@ fact_311 AS (
         COALESCE(lc.location_context_key, '-1') AS location_context_key,
 
         -- Request attributes
-        src.agency,
         src.bbl,
         src.incident_address,
         src.street_name,
@@ -65,7 +64,7 @@ fact_311 AS (
         ON src.complaint_type = ct.complaint_type
 
     LEFT JOIN {{ ref('dim_agency') }} rc
-        ON src.request_channel = rc.request_channel
+        ON src.agency_name = rc.agency_name
 
     LEFT JOIN {{ ref('dim_location_context') }} lc
         ON src.location_context = lc.location_context

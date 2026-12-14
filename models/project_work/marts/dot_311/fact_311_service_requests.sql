@@ -58,7 +58,7 @@ fact_311 AS (
 
     -- Other dimension joins
     LEFT JOIN {{ ref('dim_location') }} loc
-        ON src.address_borough = loc.borough
+        ON src.borough = loc.borough
        AND src.zip = loc.zip
 
     LEFT JOIN {{ ref('dim_complaint_type') }} ct

@@ -30,7 +30,7 @@ cleaned AS (
        ),
 
        -- Identifiers
-       CAST(business_unique_id AS STRING) AS request_id,
+       CAST(business_unique_id AS STRING) AS business_unique_id,
        CAST(license_nbr AS STRING) AS license_nbr,
 
        -- Date/Time
